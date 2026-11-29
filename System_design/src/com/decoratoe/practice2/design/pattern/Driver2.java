@@ -1,76 +1,75 @@
 package com.decoratoe.practice2.design.pattern;
 
-interface ICharacter{
-	String getAbilities();
+//Component Interface: defines a common interface for Mario and all power-up decorators.
+interface Character {
+ String getAbilities();
 }
 
-class Mario implements ICharacter{
-	@Override
-	public String getAbilities() {
-		// TODO Auto-generated method stub
-		return "Mario ability in base form";
-	}	
+//Concrete Component: Basic Mario character with no power-ups.
+class Mario implements Character {
+ public String getAbilities() {
+     return "Mario";
+ }
 }
 
-abstract class DecoratorCharacter implements ICharacter{
-	ICharacter c;
+//Abstract Decorator: CharacterDecorator "is-a" Character and "has-a" Character.
+abstract class CharacterDecorator implements Character {
+ protected Character character;  // Wrapped component
 
-	public DecoratorCharacter(ICharacter c) {
-		super();
-		this.c = c;
-	}
+ public CharacterDecorator(Character c) {
+     this.character = c;
+ }
 }
 
-class StarPower extends DecoratorCharacter{
+//Concrete Decorator: Height-Increasing Power-Up.
+class HeightUp extends CharacterDecorator {
+ public HeightUp(Character c) {
+     super(c);
+ }
 
-	public StarPower(ICharacter c) {
-		super(c);
-		// TODO Auto-generated constructor stub
-	}
-	@Override
-	public String getAbilities() {
-		// TODO Auto-generated method stub
-		return c.getAbilities() + "it has also star power with limited access";
-	}
+ public String getAbilities() {
+     return character.getAbilities() + " with HeightUp";
+ }
 }
-class GunPower extends DecoratorCharacter{
 
-	public GunPower(ICharacter c) {
-		super(c);
-		// TODO Auto-generated constructor stub
-	}
+//Concrete Decorator: Gun Shooting Power-Up.
+class GunPowerUp extends CharacterDecorator {
+ public GunPowerUp(Character c) {
+     super(c);
+ }
 
-	@Override
-	public String getAbilities() {
-		// TODO Auto-generated method stub
-		return c.getAbilities() + "with GunPOwer";
-	}
+ public String getAbilities() {
+     return character.getAbilities() + " with Gun";
+ }
 }
-class HeightUp extends DecoratorCharacter{
 
-	public HeightUp(ICharacter c) {
-		super(c);
-		// TODO Auto-generated constructor stub
-	}
+//Concrete Decorator: Star Power-Up (temporary ability).
+class StarPowerUp extends CharacterDecorator {
+ public StarPowerUp(Character c) {
+     super(c);
+ }
 
-	@Override
-	public String getAbilities() {
-		// TODO Auto-generated method stub
-		return c.getAbilities() + "with height_Up power";
-	}
-	
+ public String getAbilities() {
+     return character.getAbilities() + " with Star Power (Limited Time)";
+ }
 }
 
 public class Driver2 {
-	public static void main(String[] args) {
-		ICharacter m1 = new HeightUp(new Mario());
-		System.out.println("height up " + m1.getAbilities());
-		
-		ICharacter m2 = new StarPower(new Mario());
-		System.out.println("height up " + m2.getAbilities());
-		
-		ICharacter m3 = new GunPower(new Mario());
-		System.out.println("height up " + m3.getAbilities());
-	}
+ public static void main(String[] args) {
+     // Create a basic Mario character.
+     Character mario = new Mario();
+     System.out.println("Basic Character: " + mario.getAbilities());
 
+     // Decorate Mario with a HeightUp power-up.
+     mario = new HeightUp(mario);
+     System.out.println("After HeightUp: " + mario.getAbilities());
+
+     // Decorate Mario further with a GunPowerUp.
+     mario = new GunPowerUp(mario);
+     System.out.println("After GunPowerUp: " + mario.getAbilities());
+
+     // Finally, add a StarPowerUp decoration.
+     mario = new StarPowerUp(mario);
+     System.out.println("After StarPowerUp: " + mario.getAbilities());
+ }
 }
