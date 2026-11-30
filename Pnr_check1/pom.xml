@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>irctc</groupId>
+  <artifactId>Pnr_check1</artifactId>
+  <packaging>war</packaging>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>Pnr_check1 Maven Webapp</name>
+  <url>http://maven.apache.org</url>
+  <dependencies>
+    
+    
+    <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-context -->
+<!-- Source: https://mvnrepository.com/artifact/org.springframework/spring-webmvc -->
+<dependency>
+    <groupId>org.springframework</groupId>
+    <artifactId>spring-webmvc</artifactId>
+    <version>6.1.21</version>
+</dependency>
+    
+  </dependencies>
+  <build>
+    <finalName>Pnr_check1</finalName>
+  </build>
+</project>
