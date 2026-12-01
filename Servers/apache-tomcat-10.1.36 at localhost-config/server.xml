@@ -142,7 +142,7 @@
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
 
-      <Context docBase="Pnr_check1" path="/Pnr_check1" reloadable="false" source="org.eclipse.jst.jee.server:Pnr_check1"/></Host>
+      <Context docBase="order-status" path="/order-status" reloadable="false" source="org.eclipse.jst.jee.server:order-status"/></Host>
     </Engine>
   </Service>
 </Server>
